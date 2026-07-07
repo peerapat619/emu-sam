@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Love Agent</title>
+    <link rel="icon" type="image/png" href="/static/assets/ai-love-logo.png" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-topbar">
+        <div class="menu-chip">☰ เมนู</div>
+        <h1>AI ♥ AGENT</h1>
+        <div class="wallet">
+          <span>เหรียญ</span>
+          <strong id="coin-count">1,250</strong>
+        </div>
+      </header>
+
+      <aside class="left-rail">
+        <img class="neon-logo" src="/static/assets/ai-love-logo.png" alt="AI Love Agent" />
+        <nav class="pixel-nav" aria-label="Game navigation">
+          <button class="active" type="button" data-view="talk"><img src="/static/assets/nav-talk.png" alt="" /><span class="sr-only">คุย TALK</span></button>
+          <button type="button" data-view="gift"><img src="/static/assets/nav-gift.png" alt="" /><span class="sr-only">ของขวัญ GIFT</span></button>
+          <button type="button" data-view="schedule"><img src="/static/assets/nav-schedule.png" alt="" /><span class="sr-only">ตาราง SCHEDULE</span></button>
+          <button type="button" data-view="album"><img src="/static/assets/nav-album.png" alt="" /><span class="sr-only">อัลบั้ม ALBUM</span></button>
+          <button type="button" data-view="rank"><img src="/static/assets/nav-rank.png" alt="" /><span class="sr-only">อันดับ RANKING</span></button>
+          <button type="button" data-view="shop"><img src="/static/assets/nav-shop.png" alt="" /><span class="sr-only">ร้านค้า SHOP</span></button>
+          <button type="button" data-view="settings"><img src="/static/assets/nav-settings.png" alt="" /><span class="sr-only">ตั้งค่า SETTING</span></button>
+        </nav>
+        <div class="level-card">
+          <img class="mini-companion" src="/static/assets/cat-companion.png" alt="แมวพิกเซล" />
+          <b>LV.12</b>
+          <div class="meter"><span style="width: 68%"></span></div>
+          <small>820 / 1200</small>
+        </div>
+      </aside>
+
+      <section class="hero-panel pixel-frame">
+        <div class="profile-row">
+          <div>
+            <p class="eyebrow">♥ ยูนา</p>
+            <h2>AI Girlfriend</h2>
+          </div>
+          <span id="status" class="status">checking</span>
+        </div>
+
+        <div class="room-scene art-scene" aria-label="Pixel AI girlfriend room">
+          <img src="/static/assets/ai-girlfriend-pixel.png" alt="ยูนา AI girlfriend pixel art" />
+          <div class="heart-bit">♥</div>
+          <div class="scan-shine"></div>
+        </div>
+
+        <div class="stat-strip">
+          <div><span>♥</span><b id="love-score">78</b><small>/100</small></div>
+          <div><span>☺</span><b id="mood-score">62</b><small>/100</small></div>
+          <div class="wide"><b>LV. 8</b><div class="meter"><span style="width: 58%"></span></div><small>320 / 720</small></div>
+        </div>
+      </section>
+
+      <section class="chat-panel pixel-frame" aria-label="Chat with AI agent">
+        <header class="panel-title">
+          <h2 id="view-title">คุยกับยูนา</h2>
+          <div class="panel-icons">
+            <button id="refresh" class="icon-button" type="button" title="ดูงานทั้งหมด">↻</button>
+            <button class="icon-button" type="button" title="ปิด">×</button>
+          </div>
+        </header>
+
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <section id="menu-view" class="menu-view hidden" aria-live="polite"></section>
+
+        <form id="chat-form" class="composer">
+          <input
+            id="message-input"
+            name="message"
+            type="text"
+            autocomplete="off"
+            placeholder="พิมพ์ข้อความถึงยูนา..."
+            required
+          />
+          <button type="submit">➤</button>
+        </form>
+
+        <div class="chat-actions" aria-label="Quick chat actions">
+          <button class="quick-action" type="button" data-message="จีบฉันหน่อย แบบสุภาพ">หัวข้อคุย</button>
+          <button class="quick-action" type="button" data-message="วันนี้เหนื่อยมาก ปลอบหน่อย">ปลอบใจ</button>
+          <button class="quick-action" type="button" data-message="ชมฉันหน่อย">ชมเชย</button>
+        </div>
+      </section>
+
+      <aside class="right-stack">
+        <section class="pixel-frame cash-card">
+          <h3>LOCAL CASH</h3>
+          <div><span class="coin">●</span><strong>1,250</strong><button type="button">+</button></div>
+        </section>
+
+        <section class="pixel-frame mission-card">
+          <h3>ภารกิจวันนี้</h3>
+          <div class="mission"><span>คุย 10 ครั้ง</span><b id="talk-mission">2/10</b><div class="meter"><span style="width: 20%"></span></div></div>
+          <div class="mission"><span>เพิ่มงาน 1 ครั้ง</span><b id="task-mission">0/1</b><div class="meter"><span id="task-mission-bar" style="width: 0%"></span></div></div>
+          <div class="mission"><span>ปลอบใจ 3 ครั้ง</span><b>2/3</b><div class="meter"><span style="width: 66%"></span></div></div>
+        </section>
+
+        <section class="pixel-frame reward-card">
+          <h3>ค่าความสนิท</h3>
+          <div class="reward-track">
+            <span>20</span><span>40</span><span>60</span><span>80</span><span>100</span>
+          </div>
+          <div class="reward-boxes">
+            <button type="button">□</button><button type="button">□</button><button type="button">■</button><button type="button">□</button><button type="button">□</button>
+          </div>
+        </section>
+
+        <section class="pixel-frame task-panel">
+          <div class="side-header">
+            <h3>งานล่าสุด</h3>
+            <span id="task-count">0</span>
+          </div>
+          <div id="task-list" class="task-list"></div>
+        </section>
+
+        <section class="desk-companion" aria-label="Pixel desk companion">
+          <img class="pixel-cat" src="/static/assets/cat-companion.png" alt="แมวพิกเซล" />
+          <div class="companion-bubble">
+            <p>วันนี้ก็<br />ขอให้ยูนากับคุณ<br />มีวันดี ๆ นะคะ!</p>
+            <span>♥</span>
+          </div>
+          <div class="pixel-laptop">
+            <span>♥</span>
+          </div>
+          <div class="pixel-plant"></div>
+        </section>
+      </aside>
+
+      <section class="action-dock pixel-frame">
+        <h2>무엇을 할까요 ?</h2>
+        <div class="dock-actions">
+          <button class="quick-action active" type="button" data-view="talk" data-message="จีบฉันหน่อย แบบสุภาพ"><img class="dock-icon" src="/static/assets/dock-chat.png" alt="" /><b>คุย</b></button>
+          <button class="quick-action" type="button" data-view="gift"><img class="dock-icon" src="/static/assets/dock-gift.png" alt="" /><b>ของขวัญ</b></button>
+          <button class="quick-action" type="button" data-activity="game"><img class="dock-icon" src="/static/assets/dock-game.png" alt="" /><b>เกม</b></button>
+          <button class="quick-action" type="button" data-activity="date"><img class="dock-icon" src="/static/assets/dock-date.png" alt="" /><b>เดท</b></button>
+          <button class="quick-action" type="button" data-activity="photo"><img class="dock-icon" src="/static/assets/dock-photo.png" alt="" /><b>รูปถ่าย</b></button>
+          <button class="quick-action" type="button" data-activity="music"><img class="dock-icon" src="/static/assets/dock-music.png" alt="" /><b>เพลง</b></button>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
